@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayur Kumar — Portfolio</title>
+<meta name="description" content="Systems for operations, outreach and data teams — real-world platforms and tools built and shipped by Mayur Kumar.">
+<meta property="og:title" content="Mayur Kumar — Portfolio">
+<meta property="og:description" content="Systems for operations, outreach and data teams.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mayur9716.github.io/portfolio/assets/og.jpg">
+<meta property="og:url" content="https://mayur9716.github.io/portfolio/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07070C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307070C'/%3E%3Ctext x='8' y='43' font-family='Arial' font-weight='900' font-style='italic' font-size='30' fill='white'%3EMK%3C/text%3E%3Cpath d='M50 22l6 0-8 20-6 0z' fill='%23FF6A14'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/portfolio-bg.webp" as="image">
+<style>
+@font-face{font-family:IText;font-weight:400;font-display:swap;src:url(assets/fonts/inter-400.woff) format('woff')}
+@font-face{font-family:IText;font-weight:500;font-display:swap;src:url(assets/fonts/inter-500.woff) format('woff')}
+@font-face{font-family:IText;font-weight:600;font-display:swap;src:url(assets/fonts/inter-600.woff) format('woff')}
+@font-face{font-family:IText;font-weight:700;font-display:swap;src:url(assets/fonts/inter-700.woff) format('woff')}
+@font-face{font-family:IDisp;font-weight:700;font-display:swap;src:url(assets/fonts/inter-display-700.woff) format('woff')}
+
+*{box-sizing:border-box}
+html,body{margin:0;background:#07070C;color:#F4F3F8;font-family:IText,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* ---------- desktop: the page is one 1536 x 1024 composition, scaled to the window ---------- */
+#stage{position:relative;width:1536px;height:1024px;margin:0 auto;overflow:hidden}
+#stage::before{content:"";position:absolute;inset:0;background:url(assets/portfolio-bg.webp) 0 0/1536px 1024px no-repeat;animation:fade .9s ease both}
+.panel{position:absolute;margin:0}
+.t{position:absolute;margin:0;white-space:nowrap;animation:rise .75s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms);transition:opacity .3s}
+.d{font-family:IDisp,IText,system-ui,sans-serif}
+.x{font-family:IText,system-ui,sans-serif}
+.h1{margin:0;font-size:inherit;font-weight:inherit}
+.hl{display:block}
+.dot{position:absolute;width:6px;height:6px;border-radius:50%;transition:opacity .3s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* filter buttons */
+.pill{position:absolute;display:flex;align-items:center;justify-content:center;padding:0;border-radius:9px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.015);color:#E6E4F0;font:500 13.5px IText,system-ui,sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
+.pill:hover{border-color:rgba(255,138,43,.6);color:#fff}
+.pill.on{background:linear-gradient(180deg,#FFAA3C,#FF7A12);border-color:transparent;color:#1A0B00;font-weight:700;
+  box-shadow:0 0 20px -2px rgba(255,122,20,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+.pill:focus-visible,.nhit:focus-visible,.rhit:focus-visible{outline:2px solid #FF8A2B;outline-offset:2px}
+
+/* cards: an invisible link in the exact card shape, plus a shade for filtering */
+.shade{position:absolute;inset:0;background:rgba(6,6,11,.7);opacity:0;transition:opacity .35s;pointer-events:none}
+.card.dim .shade{opacity:1}
+.card.dim .t,.card.dim .dot{opacity:.22!important}
+.hit{position:absolute;inset:0;display:block;transition:backdrop-filter .25s,-webkit-backdrop-filter .25s}
+.hit[href]{cursor:pointer}
+.hit[href]:hover,.hit:focus-visible{backdrop-filter:brightness(1.16) saturate(1.08);-webkit-backdrop-filter:brightness(1.16) saturate(1.08);outline:none}
+.card.flash .hit{animation:flash 1.3s ease}
+@keyframes flash{30%{backdrop-filter:brightness(1.35);-webkit-backdrop-filter:brightness(1.35)}}
+
+/* project index rows */
+.rshade{position:absolute;width:1214px;height:32px;background:rgba(6,6,11,.72);opacity:0;transition:opacity .35s;pointer-events:none}
+.rshade.dim{opacity:1}
+.t.dim,.dot.dim{opacity:.22!important}
+.rhit{position:absolute;width:1214px;height:32px;display:block;border-radius:6px;transition:background .2s}
+.rhit[href]:hover{background:rgba(255,255,255,.04)}
+#p-indexp.flash .rhit{animation:rowflash 1.3s ease}
+@keyframes rowflash{30%{background:rgba(255,138,43,.07)}}
+
+/* sidebar navigation */
+.nhit{position:absolute;display:block;border-radius:12px;transition:background .2s}
+.nhit:hover{background:rgba(255,255,255,.045)}
+
+/* ---------- dialogs: Capabilities and Contact ---------- */
+dialog{border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:30px 30px 28px;width:min(560px,calc(100vw - 32px));color:#F4F3F8;
+  background:linear-gradient(170deg,rgba(26,20,30,.97),rgba(9,9,15,.98));box-shadow:0 30px 80px -20px rgba(0,0,0,.85),0 0 70px -30px rgba(255,122,26,.65);font-family:IText,system-ui,sans-serif}
+dialog::backdrop{background:rgba(4,4,8,.62);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+dialog[open]{animation:pop .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.dh h2{margin:0;font:700 26px/1.1 IDisp,IText,sans-serif;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.dh h2 span{color:#FF6A14;font-style:italic}
+.x-btn{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:none;color:#E6E4F0;font-size:20px;line-height:1;cursor:pointer}
+.x-btn:hover{border-color:#FF8A2B;color:#fff}
+.grp{margin-top:18px}
+.grp h3{margin:0 0 10px;font:600 12px IText,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#FF9A3D}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.02);color:#E6E4F0}
+.crow{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid rgba(255,255,255,.09);border-radius:14px;margin-top:10px;text-decoration:none;color:#F4F3F8;transition:border-color .2s,background .2s}
+.crow:hover{border-color:rgba(255,138,43,.55);background:rgba(255,122,26,.05)}
+.crow svg{flex:none}
+.crow b{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#A9A7B8}
+.crow span{font-size:15px;font-weight:500}
+.lead{margin:0;color:#BDBBCC;font-size:15px;line-height:1.6}
+
+/* ---------- phones: the same artwork, stacked ---------- */
+html:not(.mob) .mo{display:none!important}
+html.mob .dk{display:none!important}
+.mob #stage{width:auto;height:auto;overflow:visible;padding:18px 16px 40px;zoom:1!important}
+.mob #stage::before{display:none}
+.mob .panel{position:relative;left:auto!important;top:auto!important;margin:0 0 14px;background-repeat:no-repeat}
+.mob .panel[data-al=c]{margin-left:auto;margin-right:auto}
+/* feather the edges of each slice of artwork so it melts into the page */
+.mob .panel:not(.card){-webkit-mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 10px),transparent),linear-gradient(180deg,transparent,#000 10px,#000 calc(100% - 10px),transparent);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 10px),transparent),linear-gradient(180deg,transparent,#000 10px,#000 calc(100% - 10px),transparent);mask-composite:intersect}
+.mob .card.hide{display:none}
+.mnav{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 18px}
+.mnav a{text-decoration:none;font-size:13.5px;font-weight:500;padding:8px 14px;border-radius:9px;border:1px solid rgba(255,255,255,.14);color:#E6E4F0}
+.mlist{display:flex;flex-direction:column;gap:10px;margin:4px 0 26px}
+.mrow{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:14px 16px;border:1px solid #22222F;border-radius:14px;background:linear-gradient(170deg,#121119,#0A0A10);text-decoration:none;color:#F4F3F8}
+.mrow.hide{display:none}
+.mname{font-weight:600;font-size:15px}
+.mmeta{grid-column:1;color:#A9A7B8;font-size:13px}
+.mst{grid-row:1/3;grid-column:2;align-self:center;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px}
+.mst i{width:6px;height:6px;border-radius:50%}
+.mst.live{background:rgba(40,160,80,.18);color:#ECF6EF}.mst.live i{background:#3EE07A}
+.mst.dev{background:rgba(110,80,240,.2);color:#DCD2FF}.mst.dev i{background:#9A7AFF}
+
+@media (prefers-reduced-motion:reduce){.t,#stage::before,dialog[open]{animation:none!important}}
+</style>
+</head>
+<body>
+<main id="stage">
+<section class="panel" id="p-brand" data-x="0" data-y="0" data-w="228" data-h="200" data-max="1.3" data-al="l" style="left:0px;top:0px;width:228px;height:200px"><div class="t d" style="left:49.91px;top:107.32px;font-weight:700;font-size:21.84px;line-height:27.3px;color:#FFFFFF;--d:108ms">Mayur Kumar</div><div class="t x" style="left:49.37px;top:142.83px;font-weight:400;font-size:12.67px;line-height:15.84px;color:#EBECEB;--d:180ms">Systems Developer</div><div class="t x" style="left:68.01px;top:161.14px;font-weight:400;font-size:12.43px;line-height:15.54px;color:#EFEEEE;--d:198ms">New Delhi</div></section><nav class="mnav mo" aria-label="Sections"><a href="#work" data-act="work">Work</a><a href="#index" data-act="index">Projects</a><a href="#cap" data-act="cap">Capabilities</a><a href="#contact" data-act="contact">Contact</a></nav><section class="panel dk" id="p-navp" data-x="0" data-y="200" data-w="234" data-h="280" data-max="1" data-al="l" style="left:0px;top:200px;width:234px;height:280px"><div class="t x" style="left:91.31px;top:39.95px;font-weight:600;font-size:13.89px;line-height:17.36px;color:#FEFEFC;--d:288ms">Overview</div><div class="t x" style="left:91.45px;top:94.58px;font-weight:600;font-size:13.7px;line-height:17.12px;color:#FDFDFD;--d:324ms">Selected Work</div><div class="t x" style="left:92.03px;top:144.96px;font-weight:600;font-size:13.8px;line-height:17.25px;color:#FDFEFD;--d:342ms">Project Index</div><div class="t x" style="left:91.28px;top:194.85px;font-weight:600;font-size:14.3px;line-height:17.88px;color:#FDFEFD;--d:360ms">Capabilities</div><div class="t x" style="left:91.27px;top:245.35px;font-weight:600;font-size:14.62px;line-height:18.27px;color:#FDFDFD;--d:378ms">Contact</div><a class="nhit" href="#top" data-act="top" aria-label="Overview" style="left:29px;top:26px;width:186px;height:44px"></a><a class="nhit" href="#work" data-act="work" aria-label="Selected Work" style="left:29px;top:82px;width:186px;height:44px"></a><a class="nhit" href="#index" data-act="index" aria-label="Project Index" style="left:29px;top:133px;width:186px;height:44px"></a><a class="nhit" href="#cap" data-act="cap" aria-label="Capabilities" style="left:29px;top:183px;width:186px;height:44px"></a><a class="nhit" href="#contact" data-act="contact" aria-label="Contact" style="left:29px;top:232px;width:186px;height:44px"></a></section><section class="panel mo" id="p-art" data-x="700" data-y="0" data-w="445" data-h="255" data-max="1.0" data-al="c" style="left:700px;top:0px;width:445px;height:255px"></section><section class="panel" id="p-herotext" data-x="272" data-y="25" data-w="450" data-h="215" data-max="1.0" data-al="l" style="left:272px;top:25px;width:450px;height:215px"><h1 class="h1"><span class="t d hl" style="left:13.65px;top:26.73px;font-weight:700;font-size:45.07px;line-height:56.34px;color:#FFFFFF;--d:60ms">Systems for</span><span class="t d hl" style="left:14.10px;top:66.10px;font-weight:700;font-size:45.07px;line-height:56.34px;color:#FFFFFF;--d:130ms">operations, outreach</span><span class="t d hl" style="left:13.65px;top:105.48px;font-weight:700;font-size:45.07px;line-height:56.34px;color:#FFFFFF;--d:200ms">and <span style="color:#FF7A1A">data teams.</span></span></h1><div class="t x" style="left:14.93px;top:8.66px;font-weight:500;font-size:13.33px;line-height:16.67px;color:#FAFAFA;--d:0ms;letter-spacing:4.262px">PORTFOLIO</div><div class="t d" style="left:14.10px;top:66.10px;font-weight:700;font-size:45.07px;line-height:56.34px;color:#FFFFFF;--d:90ms">operations, outreach</div><div class="t d" style="left:13.65px;top:105.48px;font-weight:700;font-size:45.07px;line-height:56.34px;color:#FFFFFF;--d:126ms">and <span style="color:#FF7A1A">data teams.</span></div><div class="t x" style="left:15.72px;top:168.94px;font-weight:400;font-size:13.9px;line-height:17.37px;color:#D5D5DA;--d:252ms">A collection of real-world systems, platforms and tools built to</div><div class="t x" style="left:15.31px;top:188.19px;font-weight:400;font-size:13.9px;line-height:17.37px;color:#D5D5DA;--d:270ms">solve operational, outreach and data challenges at scale.</div></section><section class="panel" id="p-stats" data-x="1145" data-y="40" data-w="380" data-h="165" data-max="1.05" data-al="l" style="left:1145px;top:40px;width:380px;height:165px"><div class="t d" style="left:270.45px;top:11.88px;font-weight:700;font-size:27.4px;line-height:34.25px;color:#FEFEFE;--d:18ms" data-count="7">7</div><div class="t d" style="left:80.72px;top:12.04px;font-weight:700;font-size:27.85px;line-height:34.81px;color:#FFFFFE;--d:36ms" data-count="13">13</div><div class="t x" style="left:79.97px;top:47.03px;font-weight:400;font-size:12.93px;line-height:16.16px;color:#EDEEEF;--d:54ms">Projects</div><div class="t x" style="left:270.99px;top:47.09px;font-weight:400;font-size:12.63px;line-height:15.79px;color:#EEEFEF;--d:72ms">In production</div><div class="t d" style="left:80.73px;top:97.87px;font-weight:700;font-size:27.42px;line-height:34.27px;color:#FFFFFF;--d:144ms" data-count="15×">15×</div><div class="t d" style="left:270.72px;top:98.05px;font-weight:700;font-size:27.81px;line-height:34.76px;color:#FFFFFF;--d:162ms" data-count="163K+">163K+</div><div class="t x" style="left:80.00px;top:132.77px;font-weight:400;font-size:12.44px;line-height:15.55px;color:#EBEDED;--d:216ms">Best speed-up</div><div class="t x" style="left:270.99px;top:133.73px;font-weight:400;font-size:12.59px;line-height:15.74px;color:#F0F2F0;--d:234ms">Largest dataset</div></section><section class="panel" id="p-selhead" data-x="262" data-y="252" data-w="243" data-h="46" data-max="1.2" data-al="l" style="left:262px;top:252px;width:243px;height:46px"><div class="t d" style="left:47.17px;top:6.10px;font-weight:700;font-size:27.62px;line-height:34.52px;color:#FFFFFF;--d:306ms">Selected Work</div></section><section class="panel" id="p-filters" data-x="1100" data-y="250" data-w="415" data-h="46" data-max="1.0" data-al="l" style="left:1100px;top:250px;width:415px;height:46px"><button class="pill on" data-f="all" style="left:12px;top:7px;width:53px;height:32px">All</button><button class="pill" data-f="calling" style="left:78px;top:7px;width:70px;height:32px">Calling</button><button class="pill" data-f="dashboards" style="left:162px;top:7px;width:101px;height:32px">Dashboards</button><button class="pill" data-f="web" style="left:277px;top:7px;width:57px;height:32px">Web</button><button class="pill" data-f="data" style="left:347px;top:7px;width:60px;height:32px">Data</button></section><section class="panel card" id="p-card0" data-x="236" data-y="296" data-w="368" data-h="406" data-max="1.15" data-al="c" data-cat="calling" data-img="assets/card-1.webp" style="left:236px;top:296px;width:368px;height:406px"><div class="shade" style="clip-path:polygon(86px 22px,129px 4px,294px 4px,362px 22px,314px 402px,7px 402px)"></div><div class="t x" style="left:51.34px;top:199.71px;font-weight:600;font-size:13.16px;line-height:16.45px;color:#FF9F12;--d:450ms;letter-spacing:-0.16px">CALLING & OUTREACH</div><div class="t x" style="left:242.00px;top:200.17px;font-weight:500;font-size:12.5px;line-height:15.62px;color:#FFB066;--d:468ms;width:67px;text-align:center">Testing</div><div class="t d" style="left:51.43px;top:223.21px;font-weight:700;font-size:19.14px;line-height:23.93px;color:#FFFFFF;--d:594ms">CallFlow — Calling &</div><div class="t d" style="left:51.43px;top:245.03px;font-weight:700;font-size:19.14px;line-height:23.93px;color:#FFFFFF;--d:648ms">Survey Platform</div><div class="t x" style="left:51.75px;top:279.24px;font-weight:400;font-size:12.53px;line-height:15.66px;color:#E3E0E3;--d:720ms">Android app and web console for</div><div class="t x" style="left:51.37px;top:296.54px;font-weight:400;font-size:12.53px;line-height:15.66px;color:#E3E0E3;--d:792ms">structured phone surveys with in-app</div><div class="t x" style="left:51.75px;top:313.84px;font-weight:400;font-size:12.53px;line-height:15.66px;color:#E3E0E3;--d:864ms">VoIP calling and automatic recording.</div><div class="t d" style="left:89.77px;top:343.87px;font-weight:700;font-size:20.51px;line-height:25.64px;color:#FFFFFF;--d:900ms">~1,000</div><div class="t x" style="left:89.46px;top:369.52px;font-weight:400;font-size:10.81px;line-height:13.51px;color:#E2DDDD;--d:900ms">calls per day capacity</div><a class="hit" data-slug="callflow" aria-label="CallFlow" style="clip-path:polygon(86px 22px,129px 4px,294px 4px,362px 22px,314px 402px,7px 402px)"></a></section><section class="panel card" id="p-card1" data-x="548" data-y="296" data-w="364" data-h="406" data-max="1.15" data-al="c" data-cat="calling" data-img="assets/card-2.webp" style="left:548px;top:296px;width:364px;height:406px"><div class="shade" style="clip-path:polygon(80px 22px,358px 22px,304px 402px,5px 402px)"></div><div class="t x" style="left:51.34px;top:198.71px;font-weight:600;font-size:13.16px;line-height:16.45px;color:#E3A3F7;--d:396ms;letter-spacing:-0.219px">CALLING & OUTREACH</div><div class="t x" style="left:231.00px;top:200.17px;font-weight:500;font-size:12.5px;line-height:15.62px;color:#C9B8FF;--d:486ms;width:77px;text-align:center">Migrating</div><div class="t d" style="left:50.99px;top:220.96px;font-weight:700;font-size:20.15px;line-height:25.18px;color:#FFFFFF;--d:540ms">High-Volume</div><div class="t d" style="left:51.40px;top:241.62px;font-weight:700;font-size:20.15px;line-height:25.18px;color:#FFFFFF;--d:612ms">Calling Queue</div><div class="t x" style="left:50.96px;top:277.76px;font-weight:400;font-size:12.97px;line-height:16.21px;color:#E5E4EA;--d:684ms">Hands 10–15 concurrent callers the</div><div class="t x" style="left:51.09px;top:295.33px;font-weight:400;font-size:12.97px;line-height:16.21px;color:#E5E4EA;--d:774ms">next contact, with a reservation lock</div><div class="t x" style="left:51.35px;top:312.90px;font-weight:400;font-size:12.97px;line-height:16.21px;color:#E5E4EA;--d:846ms">so no number is called twice.</div><div class="t d" style="left:93.79px;top:343.83px;font-weight:700;font-size:20.68px;line-height:25.85px;color:#FFFFFF;--d:900ms">163K+</div><div class="t x" style="left:92.44px;top:369.41px;font-weight:400;font-size:11.27px;line-height:14.08px;color:#DBDAE2;--d:900ms">contacts in the queue</div><a class="hit" data-slug="calling-queue" aria-label="High-Volume Calling Queue" style="clip-path:polygon(80px 22px,358px 22px,304px 402px,5px 402px)"></a></section><section class="panel card" id="p-card2" data-x="860" data-y="296" data-w="366" data-h="406" data-max="1.15" data-al="c" data-cat="dashboards" data-img="assets/card-3.webp" style="left:860px;top:296px;width:366px;height:406px"><div class="shade" style="clip-path:polygon(70px 22px,361px 22px,318px 402px,6px 402px)"></div><div class="t x" style="left:51.08px;top:198.71px;font-weight:600;font-size:13.16px;line-height:16.45px;color:#69FBE4;--d:414ms;letter-spacing:-0.313px">DASHBOARDS</div><div class="t x" style="left:254.00px;top:200.17px;font-weight:500;font-size:12.5px;line-height:15.62px;color:#7DF0A8;--d:504ms;width:61px;text-align:center">Live</div><div class="t d" style="left:50.41px;top:221.06px;font-weight:700;font-size:19.75px;line-height:24.68px;color:#FFFFFF;--d:558ms">Geo-fenced</div><div class="t d" style="left:51.00px;top:242.31px;font-weight:700;font-size:19.75px;line-height:24.68px;color:#FFFFFF;--d:630ms">Attendance System</div><div class="t x" style="left:49.93px;top:278.06px;font-weight:400;font-size:13.37px;line-height:16.71px;color:#EAECEA;--d:702ms">Location-verified attendance across</div><div class="t x" style="left:51.00px;top:295.01px;font-weight:400;font-size:13.37px;line-height:16.71px;color:#EAECEA;--d:756ms">two offices, with an admin dashboard</div><div class="t x" style="left:51.00px;top:311.96px;font-weight:400;font-size:13.37px;line-height:16.71px;color:#EAECEA;--d:828ms">for monthly review.</div><div class="t d" style="left:96.57px;top:342.60px;font-weight:700;font-size:21.6px;line-height:27.0px;color:#FFFFFF;--d:882ms">73 ms</div><div class="t x" style="left:97.21px;top:368.53px;font-weight:400;font-size:11.23px;line-height:14.04px;color:#DBE3DC;--d:900ms">per request, down from 1.1 s</div><a class="hit" data-slug="attendance" aria-label="Geo-fenced Attendance System" style="clip-path:polygon(70px 22px,361px 22px,318px 402px,6px 402px)"></a></section><section class="panel card" id="p-card3" data-x="1184" data-y="296" data-w="338" data-h="406" data-max="1.15" data-al="c" data-cat="data" data-img="assets/card-4.webp" style="left:1184px;top:296px;width:338px;height:406px"><div class="shade" style="clip-path:polygon(61px 22px,334px 22px,334px 402px,6px 402px)"></div><div class="t x" style="left:47.08px;top:198.71px;font-weight:600;font-size:13.16px;line-height:16.45px;color:#FA9789;--d:432ms;letter-spacing:-0.272px">DATA & RESEARCH</div><div class="t x" style="left:210.00px;top:200.17px;font-weight:500;font-size:12.5px;line-height:15.62px;color:#C9B8FF;--d:522ms;width:106px;text-align:center">In development</div><div class="t d" style="left:47.01px;top:223.05px;font-weight:700;font-size:19.8px;line-height:24.75px;color:#FEFEFE;--d:576ms">Election Atlas India</div><div class="t x" style="left:46.95px;top:275.11px;font-weight:400;font-size:13.16px;line-height:16.44px;color:#EAE9ED;--d:666ms">Filter-driven platform for exploring</div><div class="t x" style="left:46.95px;top:292.91px;font-weight:400;font-size:13.16px;line-height:16.44px;color:#EAE9ED;--d:738ms">Indian election results, on a self-compiled,</div><div class="t x" style="left:47.34px;top:310.72px;font-weight:400;font-size:13.16px;line-height:16.44px;color:#EAE9ED;--d:810ms">standardised dataset.</div><div class="t d" style="left:95.36px;top:343.70px;font-weight:700;font-size:21.2px;line-height:26.49px;color:#FFFFFF;--d:900ms">Own</div><div class="t x" style="left:95.43px;top:368.38px;font-weight:400;font-size:11.38px;line-height:14.22px;color:#E1E0E6;--d:900ms">standardised dataset</div><a class="hit" data-slug="election-atlas" aria-label="Election Atlas India" style="clip-path:polygon(61px 22px,334px 22px,334px 402px,6px 402px)"></a></section><section class="panel" id="p-pidxhead" data-x="262" data-y="722" data-w="218" data-h="40" data-max="1.2" data-al="l" style="left:262px;top:722px;width:218px;height:40px"><div class="t d" style="left:47.71px;top:2.53px;font-weight:700;font-size:25.85px;line-height:32.32px;color:#FFFFFF;--d:900ms">Project Index</div></section><section class="panel dk" id="p-indexp" data-x="270" data-y="770" data-w="1245" data-h="220" data-max="1" data-al="l" style="left:270px;top:770px;width:1245px;height:220px"><div class="rshade r4" style="left:18px;top:174px"></div><div class="rshade r3" style="left:18px;top:141px"></div><div class="rshade r2" style="left:18px;top:107px"></div><div class="rshade r1" style="left:18px;top:73px"></div><div class="rshade r0" style="left:18px;top:40px"></div><div class="t x" style="left:98.97px;top:14.00px;font-weight:600;font-size:12.0px;line-height:15.0px;color:#FAFBFC;--d:900ms;letter-spacing:0.11px">PROJECT</div><div class="t x" style="left:461.16px;top:14.00px;font-weight:600;font-size:12.0px;line-height:15.0px;color:#FFFFFF;--d:900ms;letter-spacing:0.11px">DOMAIN</div><div class="t x" style="left:683.53px;top:14.04px;font-weight:600;font-size:11.84px;line-height:14.8px;color:#FCFDFD;--d:900ms;letter-spacing:0.131px">STATUS</div><div class="t x" style="left:888.17px;top:14.04px;font-weight:600;font-size:11.84px;line-height:14.8px;color:#FCFDFE;--d:900ms;letter-spacing:0.238px">KEY OUTCOME</div><div class="t x r0" style="left:461.93px;top:46.54px;font-weight:400;font-size:13.31px;line-height:16.64px;color:#F8F9F9;--d:900ms">Dashboards</div><div class="t x r0" style="left:109.74px;top:46.59px;font-weight:600;font-size:13.12px;line-height:16.4px;color:#FEFEFE;--d:900ms">Work-Log Dashboard</div><div class="t x r0" style="left:705.47px;top:46.85px;font-weight:500;font-size:12.82px;line-height:16.03px;color:#ECF6EF;--d:900ms">Live</div><div class="t x r0" style="left:889.35px;top:48.00px;font-weight:400;font-size:13.03px;line-height:16.29px;color:#F3F4F5;--d:900ms">Zero running cost</div><span class="dot r0" style="left:692.5px;top:53.1px;background:#3EE07A"></span><div class="t x r1" style="left:889.90px;top:78.82px;font-weight:400;font-size:13.81px;line-height:17.26px;color:#F9F9F9;--d:900ms">National, all-college entry</div><div class="t x r1" style="left:705.47px;top:78.85px;font-weight:500;font-size:12.82px;line-height:16.03px;color:#ECF6EF;--d:900ms">Live</div><div class="t x r1" style="left:461.72px;top:78.91px;font-weight:400;font-size:14.07px;line-height:17.58px;color:#FAFAF9;--d:900ms">Web Platforms</div><div class="t x r1" style="left:109.98px;top:79.79px;font-weight:600;font-size:14.57px;line-height:18.21px;color:#FFFFFF;--d:900ms">Hackathon Registration Portal</div><span class="dot r1" style="left:692.5px;top:85.1px;background:#3EE07A"></span><div class="t x r2" style="left:109.96px;top:112.74px;font-weight:600;font-size:14.82px;line-height:18.53px;color:#FFFFFF;--d:900ms">Petition & Certificate Platform</div><div class="t x r2" style="left:705.47px;top:112.85px;font-weight:500;font-size:12.82px;line-height:16.03px;color:#ECF6EF;--d:900ms">Live</div><div class="t x r2" style="left:890.86px;top:112.87px;font-weight:400;font-size:14.24px;line-height:17.8px;color:#F9FAF9;--d:900ms">Instant certificate on signing</div><div class="t x r2" style="left:462.72px;top:112.91px;font-weight:400;font-size:14.07px;line-height:17.58px;color:#FBFBFA;--d:900ms">Web Platforms</div><span class="dot r2" style="left:692.5px;top:119.1px;background:#3EE07A"></span><div class="t x r3" style="left:705.47px;top:146.85px;font-weight:500;font-size:12.82px;line-height:16.03px;color:#ECF6EF;--d:900ms">Live</div><div class="t x r3" style="left:890.86px;top:146.87px;font-weight:400;font-size:14.21px;line-height:17.76px;color:#F6F8F8;--d:900ms">English / Hindi, one results sheet</div><div class="t x r3" style="left:109.96px;top:147.74px;font-weight:600;font-size:14.81px;line-height:18.52px;color:#FFFFFF;--d:900ms">Bilingual Candidate Assessment</div><div class="t x r3" style="left:462.72px;top:147.87px;font-weight:400;font-size:14.21px;line-height:17.77px;color:#FAFAFA;--d:900ms">Web Platforms</div><span class="dot r3" style="left:692.5px;top:153.1px;background:#3EE07A"></span><div class="t x r4" style="left:463.84px;top:180.37px;font-weight:400;font-size:14.51px;line-height:18.14px;color:#FCFDFD;--d:900ms">Data & Research</div><div class="t x r4" style="left:890.86px;top:180.71px;font-weight:400;font-size:14.3px;line-height:17.88px;color:#F8F9F9;--d:900ms">Delhi pilot complete</div><div class="t x r4" style="left:705.47px;top:180.85px;font-weight:500;font-size:12.82px;line-height:16.03px;color:#DCD2FF;--d:900ms">In development</div><div class="t x r4" style="left:110.94px;top:181.66px;font-weight:600;font-size:15.18px;line-height:18.98px;color:#FFFFFF;--d:900ms">Police Station Directory</div><span class="dot r4" style="left:692.5px;top:187.1px;background:#9A7AFF"></span><a class="rhit" data-slug="worklog" aria-label="Work-Log Dashboard" style="left:18px;top:40px"></a><a class="rhit" data-slug="hackathon" aria-label="Hackathon Registration Portal" style="left:18px;top:73px"></a><a class="rhit" data-slug="petition" aria-label="Petition &amp; Certificate Platform" style="left:18px;top:107px"></a><a class="rhit" data-slug="assessment" aria-label="Bilingual Candidate Assessment" style="left:18px;top:141px"></a><a class="rhit" data-slug="police-directory" aria-label="Police Station Directory" style="left:18px;top:174px"></a></section><div class="mlist mo"><a class="mrow" data-cat="dashboards" data-slug="worklog"><span class="mname">Work-Log Dashboard</span><span class="mmeta">Dashboards · Zero running cost</span><span class="mst live"><i></i>Live</span></a><a class="mrow" data-cat="web" data-slug="hackathon"><span class="mname">Hackathon Registration Portal</span><span class="mmeta">Web Platforms · National, all-college entry</span><span class="mst live"><i></i>Live</span></a><a class="mrow" data-cat="web" data-slug="petition"><span class="mname">Petition &amp; Certificate Platform</span><span class="mmeta">Web Platforms · Instant certificate on signing</span><span class="mst live"><i></i>Live</span></a><a class="mrow" data-cat="web" data-slug="assessment"><span class="mname">Bilingual Candidate Assessment</span><span class="mmeta">Web Platforms · English / Hindi, one results sheet</span><span class="mst live"><i></i>Live</span></a><a class="mrow" data-cat="data" data-slug="police-directory"><span class="mname">Police Station Directory</span><span class="mmeta">Data &amp; Research · Delhi pilot complete</span><span class="mst dev"><i></i>In development</span></a></div><section class="panel" id="p-cta" data-x="0" data-y="830" data-w="228" data-h="160" data-max="1.3" data-al="l" style="left:0px;top:830px;width:228px;height:160px"><div class="t d" style="left:44.93px;top:23.65px;font-weight:700;font-size:21.39px;line-height:26.74px;color:#FFFFFE;--d:900ms">Let’s build</div><div class="t d" style="left:45.57px;top:48.49px;font-weight:700;font-size:21.39px;line-height:26.74px;color:#FFFFFE;--d:900ms">something</div><div class="t d" style="left:45.14px;top:73.33px;font-weight:700;font-size:21.39px;line-height:26.74px;color:#FFFFFE;--d:900ms">impactful.</div><a class="nhit" href="#contact" data-act="contact" aria-label="Get in touch" style="left:162px;top:99px;width:44px;height:42px;border-radius:10px"></a></section>
+</main>
+
+<dialog id="dlg-cap" aria-labelledby="cap-title">
+  <div class="dh"><h2 id="cap-title"><span>//</span>Capabilities</h2><button class="x-btn" data-close aria-label="Close">&times;</button></div>
+  <p class="lead">The stack behind these projects — chosen to ship fast, run reliably and stay cheap to operate.</p>
+  <div class="grp"><h3>Front-end &amp; apps</h3><div class="chips"><span>HTML / CSS / JavaScript</span><span>Kotlin</span><span>Jetpack Compose</span><span>Responsive UI</span><span>Bilingual interfaces</span></div></div>
+  <div class="grp"><h3>Back-end &amp; APIs</h3><div class="chips"><span>Node.js</span><span>FastAPI</span><span>Flask</span><span>Cloudflare Workers</span><span>Google Apps Script</span></div></div>
+  <div class="grp"><h3>Data</h3><div class="chips"><span>PostgreSQL / Supabase</span><span>Turso (libSQL)</span><span>Cloudflare D1</span><span>Google Sheets</span><span>Stata</span><span>Excel</span></div></div>
+  <div class="grp"><h3>Cloud &amp; telephony</h3><div class="chips"><span>AWS Lightsail</span><span>Google Cloud Run</span><span>Cloudflare Pages</span><span>GitHub Pages</span><span>Vobiz VoIP / IVR</span><span>Google Play Console</span></div></div>
+</dialog>
+
+<dialog id="dlg-contact" aria-labelledby="contact-title">
+  <div class="dh"><h2 id="contact-title"><span>//</span>Let’s build something impactful</h2><button class="x-btn" data-close aria-label="Close">&times;</button></div>
+  <p class="lead">Have a process stuck in spreadsheets, a calling operation to organise, or data that needs a home? Get in touch.</p>
+  <div id="contact-rows"></div>
+</dialog>
+
+<script>
+/* ======================================================================
+   EDIT HERE
+   - Contact details: leave a value as "" to hide it.
+   - Project links: paste a URL (live site, GitHub repo or case study).
+     Cards and rows with no link stay unclickable.
+   ====================================================================== */
+const CONFIG = {
+  email:    "",                                   // e.g. "you@example.com"
+  github:   "https://github.com/mayur9716",
+  linkedin: "",                                   // e.g. "https://www.linkedin.com/in/..."
+  resume:   "",                                   // link to a PDF résumé
+  links: {
+    "callflow": "", "calling-queue": "", "attendance": "", "election-atlas": "",
+    "worklog": "", "hackathon": "", "petition": "", "assessment": "", "police-directory": ""
+  }
+};
+
+/* ---------------- no edits needed below ---------------- */
+const html = document.documentElement, stage = document.getElementById('stage');
+const panels = [...document.querySelectorAll('.panel')];
+const ROW_CATS = ["dashboards", "web", "web", "web", "data"];
+
+function fit(){
+  const mob = innerWidth < 900;
+  html.classList.toggle('mob', mob);
+  if (!mob){
+    stage.style.zoom = Math.min(innerWidth / 1536, 1.25);
+    panels.forEach(p => { p.style.zoom = ''; p.style.backgroundImage = ''; });
+  } else {
+    const avail = Math.min(innerWidth, 640) - 32;
+    if (innerWidth > 640) stage.style.maxWidth = '640px', stage.style.margin = '0 auto';
+    panels.forEach(p => {
+      const w = +p.dataset.w, h = +p.dataset.h;
+      p.style.zoom = Math.min(+p.dataset.max, avail / w);
+      if (p.dataset.img){ p.style.backgroundImage = `url(${p.dataset.img})`; p.style.backgroundSize = `${w}px ${h}px`; p.style.backgroundPosition = '0 0'; }
+      else { p.style.backgroundImage = 'url(assets/portfolio-bg.webp)'; p.style.backgroundSize = '1536px 1024px'; p.style.backgroundPosition = `${-p.dataset.x}px ${-p.dataset.y}px`; }
+    });
+  }
+}
+addEventListener('resize', fit); fit();
+
+/* links */
+document.querySelectorAll('[data-slug]').forEach(a => {
+  const url = CONFIG.links[a.dataset.slug];
+  if (url){ a.href = url; if (/^https?:/.test(url)){ a.target = '_blank'; a.rel = 'noopener'; } }
+  else a.removeAttribute('href');
+});
+
+/* filters */
+document.querySelectorAll('.pill').forEach(b => b.addEventListener('click', () => {
+  const f = b.dataset.f;
+  document.querySelectorAll('.pill').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+  document.querySelectorAll('.card').forEach(c => { const off = f !== 'all' && c.dataset.cat !== f; c.classList.toggle('dim', off); c.classList.toggle('hide', off); });
+  ROW_CATS.forEach((cat, j) => {
+    const off = f !== 'all' && cat !== f;
+    document.querySelectorAll('.r' + j).forEach(el => el.classList.toggle('dim', off));
+  });
+  document.querySelectorAll('.mrow').forEach(r => r.classList.toggle('hide', f !== 'all' && r.dataset.cat !== f));
+}));
+
+/* count-up for the headline numbers */
+document.querySelectorAll('[data-count]').forEach((el, i) => {
+  const m = el.dataset.count.match(/^(\D*)(\d+)(.*)$/); if (!m) return;
+  const [, pre, num, suf] = m, n = +num, t0 = performance.now() + 250 + i * 90, dur = 1100;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  el.textContent = pre + '0' + suf;
+  const step = now => { const k = Math.min(1, Math.max(0, (now - t0) / dur)); el.textContent = pre + Math.round(n * (1 - Math.pow(1 - k, 3))) + suf; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+});
+
+/* contact rows */
+const ICON = {
+  email: '<path d="M3 6.5h18v11H3z"/><path d="M3.5 7l8.5 6 8.5-6"/>',
+  github: '<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
+  linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
+  resume: '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>'
+};
+const rows = [['email','Email',CONFIG.email && 'mailto:' + CONFIG.email, CONFIG.email],
+              ['github','GitHub',CONFIG.github, CONFIG.github.replace(/^https?:\/\//,'')],
+              ['linkedin','LinkedIn',CONFIG.linkedin, CONFIG.linkedin.replace(/^https?:\/\/(www\.)?/,'')],
+              ['resume','Résumé',CONFIG.resume,'Download PDF']].filter(r => r[2]);
+document.getElementById('contact-rows').innerHTML = rows.map(([k,label,href,text]) =>
+  `<a class="crow" href="${href}" ${k==='email'?'':'target="_blank" rel="noopener"'}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF9A3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg><div><b>${label}</b><span>${text}</span></div></a>`).join('');
+
+/* navigation */
+const dlg = { cap: document.getElementById('dlg-cap'), contact: document.getElementById('dlg-contact') };
+function flash(el){ el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+function go(act){
+  Object.values(dlg).forEach(d => d.open && d.close());
+  if (act === 'top') return scrollTo({ top: 0, behavior: 'smooth' });
+  if (act === 'cap' || act === 'contact') return dlg[act].showModal();
+  if (act === 'work'){
+    document.getElementById(html.classList.contains('mob') ? 'p-selhead' : 'p-card0').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    document.querySelectorAll('.card').forEach(flash);
+  }
+  if (act === 'index'){
+    const t = document.getElementById(html.classList.contains('mob') ? 'p-pidxhead' : 'p-indexp');
+    t.scrollIntoView({ behavior: 'smooth', block: 'center' }); flash(document.getElementById('p-indexp'));
+  }
+}
+document.querySelectorAll('[data-act]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(a.dataset.act); }));
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+Object.values(dlg).forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+if (['#cap','#contact'].includes(location.hash)) go(location.hash.slice(1));
+</script>
+</body>
+</html>
