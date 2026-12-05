@@ -271,7 +271,9 @@ function fit(){
   const mob = innerWidth < 900;
   html.classList.toggle('mob', mob);
   if (!mob){
-    stage.style.zoom = document.documentElement.clientWidth / 1536;
+    // fit the whole 1536 x 1024 design in the window; on short screens keep text readable (min 75%) and allow scrolling
+    const w = document.documentElement.clientWidth / 1536, h = innerHeight / 1024;
+    stage.style.zoom = Math.min(w, Math.max(h, 0.75));
     panels.forEach(p => { p.style.zoom = ''; p.style.backgroundImage = ''; });
   } else {
     const avail = Math.min(innerWidth, 640) - 32;
