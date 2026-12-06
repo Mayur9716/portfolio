@@ -58,7 +58,7 @@ Everything on the project pages is in **`projects.js`**, one block per project. 
 
   Before uploading, blur or crop out names, phone numbers, emails, recording links and logos. The repository is public.
 
-Project slugs: `callflow`, `calling-queue`, `attendance`, `election-atlas`, `worklog`, `hackathon`, `petition`, `assessment`, `police-directory`.
+Project slugs: `callflow`, `district-outreach-crm`, `calling-queue`, `attendance`, `view-reader`, `election-atlas`, `worklog`, `hackathon`, `petition`, `assessment`, `police-directory`.
 
 ## Edit the wording on the home page
 
@@ -68,9 +68,9 @@ Each line of text sits at a fixed spot on the design. Keep replacement text abou
 
 ## What's fixed in the artwork
 
-The background (`assets/portfolio-bg.webp`) holds the artwork from the approved design: the sunset, the sidebar mountain, the glass cards, the device screens and the icons. The four card pictures belong to CallFlow, the Calling Queue, the Attendance System and Election Atlas India.
+The background (`assets/portfolio-bg.webp`) holds the artwork from the approved design: the sunset, the sidebar mountain, the glass cards, the device screens and the icons. The six card pictures belong to Call Flow, District Outreach CRM, the Calling Queue, the Attendance System, View Reader and Election Atlas of India.
 
-If you put a different project in one of those four slots, it needs a new picture made for that slot. Text changes don't.
+If you put a different project in one of those six slots, it needs a new picture made for that slot. Text changes don't.
 
 ## Files
 
@@ -79,8 +79,8 @@ index.html                  the site: home page, project pages, styles and behav
 projects.js                 project page content (text, links, screenshot lists)
 assets/portfolio-bg@2x.webp background artwork (sharp version for large screens)
 assets/portfolio-bg.webp    background artwork (standard)
-assets/card-1..4.webp       card artwork cut out for the phone layout
-assets/art-1..4.webp        illustrations for the project page headers
+assets/card-1..6.webp       card artwork cut out for the phone layout
+assets/art-1..6.webp        illustrations for the project page headers
 assets/sidebar-*.webp       sidebar artwork for the project pages
 assets/projects/<slug>/     your screenshots (create these folders when you add images)
 assets/og.jpg               preview image used when the link is shared
