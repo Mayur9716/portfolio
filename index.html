@@ -146,6 +146,9 @@ html.mob .dk{display:none!important}
 .back:hover{border-color:#FF8A2B;color:#fff}
 .crumb{font-size:13px;color:#8E8CA0}.crumb b{color:#E6E4F0;font-weight:600}
 .mtop{display:none}
+.sh-more{margin-top:4px}
+.strip{display:flex;gap:4px;margin:0 0 26px;margin-left:-10px}
+.strip .panel{position:relative!important;left:auto!important;top:auto!important;margin:0!important;flex:none;background-repeat:no-repeat}
 
 .phero{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,400px);gap:32px;align-items:center;padding:38px 40px;border-radius:24px;overflow:hidden;
   border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);
@@ -225,6 +228,8 @@ html.mob .dk{display:none!important}
   .mtop .logo{font:700 26px IDisp,IText,sans-serif;letter-spacing:-.02em;font-style:italic;color:#fff;text-decoration:none}
   .mtop .logo span{color:#FF6A14}
   .ptop{display:none}
+  .strip{overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 22px;padding:0 6px 6px;-webkit-overflow-scrolling:touch}
+  .strip .panel{scroll-snap-align:start}
   .phero{grid-template-columns:1fr;padding:24px 20px}
   .ph-art{order:-1}.ph-art img{max-width:300px}.ph-icon{width:140px;height:140px;border-radius:24px}
   .gallery{grid-template-columns:1fr}
@@ -343,6 +348,7 @@ const dlg = { cap: document.getElementById('dlg-cap'), contact: document.getElem
 function flash(el){ el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
 function go(act){
   Object.values(dlg).forEach(d => d.open && d.close());
+  if (act === 'work'){ location.hash = '#/work'; return; }
   if (act !== 'cap' && act !== 'contact' && !document.getElementById('project').hidden){
     location.hash = '#/'; return setTimeout(() => go(act), 60);
   }
@@ -403,7 +409,28 @@ if (['#cap','#contact'].includes(location.hash)) go(location.hash.slice(1));
   }
   const SB = sidebar();
 
-  function render(p){
+  /* Selected Work view: the five other main projects, smaller, above Call Flow */
+  function strip(){
+    const wrap = document.createElement('div'); wrap.className = 'strip';
+    for (let i = 1; i <= 5; i++){
+      const src = document.getElementById('p-card' + i); if (!src) continue;
+      const c = src.cloneNode(true); c.removeAttribute('id'); c.classList.remove('dim', 'hide', 'flash');
+      const w = +src.dataset.w, h = +src.dataset.h;
+      c.style.cssText = `width:${w}px;height:${h}px;background-image:url(${src.dataset.img});background-size:${w}px ${h}px`;
+      c.querySelectorAll('.t').forEach(t => t.style.animation = 'none');
+      wrap.appendChild(c);
+    }
+    return wrap;
+  }
+  function sizeStrip(){
+    const s = proj.querySelector('.strip'); if (!s) return;
+    const cards = [...s.children], total = cards.reduce((a, c) => a + parseFloat(c.style.width), 0);
+    const z = innerWidth < 900 ? 0.86 : Math.min(1, (s.clientWidth - 4 * (cards.length - 1)) / total);
+    cards.forEach(c => c.style.zoom = z);
+  }
+  addEventListener('resize', sizeStrip);
+
+  function render(p, withStrip){
     const i = PROJECTS.indexOf(p), prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length], next = PROJECTS[(i + 1) % PROJECTS.length];
     const art = p.art ? `<img src="${esc(p.art)}" alt="${esc(p.short)} illustration">` : `<div class="ph-icon">${svg(p.icon || 'grid', 92, p.accent, 1.4)}</div>`;
     const btns = (p.live ? `<a class="btn pri" href="${esc(p.live)}" target="_blank" rel="noopener">Open live project ${svg('arrow',15,'currentColor',2.3)}</a>` : '')
@@ -417,7 +444,8 @@ if (['#cap','#contact'].includes(location.hash)) go(location.hash.slice(1));
     const main = document.createElement('main'); main.className = 'pmain';
     main.innerHTML = `
       <div class="mtop"><a class="logo" href="#/">MK<span>/</span></a><a class="back" href="#/">${svg('left',16,'currentColor',2.2)}All projects</a></div>
-      <div class="ptop"><a class="back" href="#/">${svg('left',16,'currentColor',2.2)}All projects</a><span class="crumb">Selected Work / <b>${esc(p.short)}</b></span></div>
+      <div class="ptop"><a class="back" href="#/">${svg('left',16,'currentColor',2.2)}All projects</a><span class="crumb">Selected Work / <b>${withStrip ? "Featured: " : ""}${esc(p.short)}</b></span></div>
+      ${withStrip ? '<h2 class="sh sh-more"><span>//</span>More work</h2><div id="strip-slot"></div>' : ''}
       <section class="phero">
         <div>
           <div class="ph-meta"><span class="cat">${esc(p.category)}</span><span class="st st-${p.status}"><i></i>${esc(p.statusText)}</span></div>
@@ -453,6 +481,7 @@ if (['#cap','#contact'].includes(location.hash)) go(location.hash.slice(1));
         <a class="nx2" href="#/project/${next.slug}"><small>Next →</small><span>${esc(next.short)}</span></a>
       </nav>`;
     proj.appendChild(main);
+    if (withStrip){ main.querySelector('#strip-slot').replaceWith(strip()); sizeStrip(); }
     loadShots(p);
   }
 
@@ -484,12 +513,13 @@ if (['#cap','#contact'].includes(location.hash)) go(location.hash.slice(1));
 
   /* router */
   function route(){
+    const work = location.hash === '#/work';
     const m = location.hash.match(/^#\/project\/([\w-]+)/);
-    const p = m && PROJECTS.find(x => x.slug === m[1]);
+    const p = work ? PROJECTS[0] : (m && PROJECTS.find(x => x.slug === m[1]));
     lb.hidden = true;
     if (p){
-      home.hidden = true; proj.hidden = false; render(p);
-      document.title = `${p.short} — Mayur Kumar`; scrollTo(0, 0);
+      home.hidden = true; proj.hidden = false; render(p, work);
+      document.title = work ? 'Selected Work — Mayur Kumar' : `${p.short} — Mayur Kumar`; scrollTo(0, 0);
     } else if (!proj.hidden || location.hash === '#/'){
       proj.hidden = true; home.hidden = false; document.title = DEFAULT_TITLE; fit();
       const from = sessionStorage.getItem('pf-from');
