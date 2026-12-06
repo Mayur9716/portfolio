@@ -58,7 +58,7 @@ Everything on the project pages is in **`projects.js`**, one block per project. 
 
   Before uploading, blur or crop out names, phone numbers, emails, recording links and logos. The repository is public.
 
-Project slugs: `callflow`, `district-outreach-crm`, `calling-queue`, `attendance`, `view-reader`, `election-atlas`, `worklog`, `hackathon`, `petition`, `assessment`, `police-directory`.
+Project slugs: `callflow`, `district-outreach-crm`, `calling-queue`, `attendance`, `view-reader`, `election-atlas`, `national-map`, `hackathon`, `worklog`, `dashboard-of-dashboards`, `calling-data-pipeline`, `messaging-dashboards`.
 
 ## Edit the wording on the home page
 
