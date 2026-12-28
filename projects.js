@@ -5,7 +5,7 @@
    (for example assets/projects/callflow/) and list their file names in
    that project's  shots  line, in the order you want them shown:
        shots: ["1.png", "2.png", "dashboard.jpg"]
-   Projects with no screenshots listed show "Screenshot coming soon" tiles.
+   Projects with no screenshots listed simply leave the section out.
 
    live / code: paste a URL to show an "Open live project" / "View code"
    button on the project page. Leave "" to hide the button.
@@ -16,10 +16,10 @@ window.PROJECTS = [
   title: "Call Flow — Calling & Survey Platform",
   short: "Call Flow",
   category: "Calling & Outreach",
-  status: "testing", statusText: "Testing on Google Play",
+  status: "live", statusText: "Live on Google Play",
   accent: "#FF7A1A", art: "assets/art-1.webp",
   tagline: "An Android app and web console that run structured phone surveys end to end: in-app VoIP calls, on-screen questionnaires, automatic recording and live response sheets.",
-  metrics: [["~10,000", "calls a day, designed capacity"], ["2", "apps: Android and web console"], ["6+", "services wired together"]],
+  metrics: [["v2.0", "live on Google Play"], ["2", "apps: Android and web console"], ["6", "services wired together"]],
   problem: "Teams making hundreds of follow-up and survey calls a day dialled from personal phones and noted answers in spreadsheets. There was no consistent questionnaire, no recordings to check quality and no live view of progress.",
   solution: "An Android app where callers sign in, take the next person from a managed queue, call over VoIP inside the app and fill the questionnaire on screen. A web console runs campaigns, queues and caller accounts.",
   outcome: "Every call is recorded, structured and published to a live response sheet, with role-based access so only approved callers and admins can use the system.",
@@ -27,26 +27,26 @@ window.PROJECTS = [
     "Android app (v2.0) in Kotlin and Jetpack Compose, with caller login and forced password change on first sign-in",
     "In-app VoIP calling and automatic recording through Vobiz",
     "Web admin console: campaigns, a questionnaire builder, call queue with Excel import and priorities, admin and caller management",
-    "Recording pipeline: call callbacks to a Node.js server, audio stored in Google Drive, playable link written next to the right response",
+    "Recording pipeline: call callbacks to a Cloudflare Worker (moved from Node.js on AWS Lightsail), audio stored in Google Drive, playable link written next to the right response",
     "Per-campaign controls for recording on/off and how long recordings are kept",
     "Audit log of every admin action and one-click Excel export of responses"
   ],
-  flow: [["Android app", "Admin console"], ["Vobiz VoIP", "Supabase"], ["Node.js (AWS Lightsail)", "FastAPI (Cloud Run)"], ["Google Drive", "Google Sheets"]],
-  stack: ["Kotlin", "Jetpack Compose", "Vobiz VoIP", "Node.js", "AWS Lightsail", "Supabase", "FastAPI", "Cloud Run", "Apps Script", "Cloudflare Pages"],
-  role: "Sole designer and developer: product design, Android app, web console, backend services, deployment and Play Store release.",
+  flow: [["Android app", "Admin console"], ["Vobiz VoIP", "Supabase"], ["Cloudflare Worker", "FastAPI (Cloud Run)"], ["Google Drive", "Google Sheets"]],
+  stack: ["Kotlin", "Jetpack Compose", "Vobiz VoIP", "Cloudflare Workers", "Supabase", "FastAPI", "Cloud Run", "Apps Script", "Cloudflare Pages"],
+  role: "Product owner and builder, using AI-assisted development: product design, Android app, web console, backend services, testing, deployment and Play Store release.",
   next: "Browser-based calling from inside the console, and an iOS version.",
-  live: "", code: "",
-  shots: []
+  live: "https://play.google.com/store/apps/details?id=com.callflow.calls", code: "",
+  shots: ["1-dashboard.webp", "2-campaigns.webp", "3-start.webp", "4-next-call.webp", "5-call-outcome.webp"]
 },
 {
   slug: "district-outreach-crm",
   title: "District Outreach CRM and Unit Performance Dashboard",
   short: "Outreach CRM",
   category: "Dashboards",
-  status: "dev", statusText: "In development",
+  status: "live", statusText: "Live",
   accent: "#B04CFF", art: "assets/art-2.webp", icon: "chart",
   tagline: "A role-based CRM dashboard for identifying and tracking at least 100 key people in every district nationwide, with weekly performance scoring for the organisations they belong to.",
-  metrics: [["5 lakh+", "people records managed"], ["25", "iterative releases"], ["5", "weighted scoring pillars"]],
+  metrics: [["47,000+", "people records managed"], ["25", "iterative releases"], ["5", "weighted scoring pillars"]],
   problem: "Contact data for a national organisation arrived from many sources, each with different columns, spellings and formats. There was no single place to see who had been identified in each district, how far each person had progressed, or how well each affiliated unit was performing.",
   solution: "A secure web dashboard that imports mixed-format data, standardises place names, flags duplicates and name problems, and tracks each person through task-based progress stages. Admins assign members to specific states or districts, and a weekly scoring engine ranks every affiliated unit on a consistent, centrally computed scale.",
   outcome: "All records now sit in one shared system that every user sees the same way, with clear red, yellow and green progress tracking per district. The platform has since been moved to the organisation's own cloud infrastructure with a reviewed release process.",
@@ -63,14 +63,14 @@ window.PROJECTS = [
   role: "Product owner: defined the requirements, data rules and scoring model, and managed every release from design to deployment.",
   next: "Continued feature development on the organisation's cloud infrastructure under a reviewed release process.",
   live: "", code: "",
-  shots: []
+  shots: ["1-overview.webp", "2-people.webp", "3-person.webp"]
 },
 {
   slug: "calling-queue",
   title: "High Volume Calling Queue",
   short: "Calling Queue",
   category: "Calling & Outreach",
-  status: "dev", statusText: "Migrating to v2",
+  status: "live", statusText: "Live",
   accent: "#3B6BFF", art: "assets/art-3.webp",
   tagline: "A web app that hands 10–15 simultaneous callers the next number to call from a list of more than 160,000 contacts, without two callers ever getting the same person.",
   metrics: [["163K+", "contacts in the queue"], ["10–15", "callers at the same time"], ["10 min", "reservation lock per number"]],
@@ -125,7 +125,7 @@ window.PROJECTS = [
   status: "testing", statusText: "Testing",
   accent: "#FFC21A", art: "assets/art-5.webp", icon: "chart",
   tagline: "A local application that collects views, likes and comments from YouTube, Instagram, Facebook and X posts in bulk, so a team's content performance can be tracked in one place.",
-  metrics: [["4", "platforms supported"], ["100+", "links checked per minute"], ["250", "checks recorded in testing"]],
+  metrics: [["4", "platforms supported"], ["300", "links checked per hour at normal speed"], ["250", "checks recorded in testing"]],
   problem: "A team's posts were spread across four social platforms, and each one shows engagement differently. Collecting views, likes and comments for hundreds of posts meant opening every link and copying numbers by hand, which was slow and prone to errors.",
   solution: "A browser-based reader was built that opens each link in a real Chrome window, reads the numbers from the page's own data, and saves every check to a results file. A web dashboard lets users paste links with names, choose a pace, and watch each link's progress live.",
   outcome: "Views, likes and comments are now collected automatically for all four platforms, with a history of every check kept so growth can be tracked over time.",
@@ -143,7 +143,7 @@ window.PROJECTS = [
   role: "Defined the requirements, directed AI-assisted development, and tested each platform reader against live sites to confirm accuracy.",
   next: "Connecting the tool to a points platform through its API, and possibly moving storage from CSV to a cloud database.",
   live: "", code: "",
-  shots: []
+  shots: ["1-ready.webp", "2-checking.webp", "3-progress.webp", "4-results.webp"]
 },
 {
   slug: "election-atlas",
@@ -289,7 +289,7 @@ window.PROJECTS = [
     "State and city-specific extracts on request"
   ],
   flow: [["Raw data files"], ["Cleaning and de-duplication"], ["Numbered batches"], ["Calling teams"]],
-  stack: ["Excel", "Google Sheets"],
+  stack: ["Cloudflare", "Turso (libSQL)", "Google Apps Script", "Google Sheets", "Excel"],
   role: "Owned the data preparation from raw files to delivered calling lists.",
   next: "",
   live: "", code: "",

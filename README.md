@@ -54,7 +54,7 @@ Everything on the project pages is in **`projects.js`**, one block per project. 
      ```js
      shots: ["1.png", "2.png", "dashboard.jpg"]
      ```
-  Until a project has screenshots, its page shows "Screenshot coming soon" tiles. Clicking a screenshot opens it full screen, and the arrow keys move between screenshots.
+  Until a project has screenshots, its page leaves the Screenshots section out. Clicking a screenshot opens it full screen, and the arrow keys move between screenshots.
 
   Before uploading, blur or crop out names, phone numbers, emails, recording links and logos. The repository is public.
 
