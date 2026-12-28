@@ -282,7 +282,11 @@ a.pi:hover{transform:translateY(-3px);border-color:var(--ac);box-shadow:0 22px 4
 .cpl a:hover{border-color:var(--ac);color:#fff}
 .stp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
 .stp li{border-top:2px solid #FF7A1A;padding-top:14px}.stp h3{margin:0 0 6px;font:700 18px IDisp,IText,sans-serif}.stp p{margin:0;font-size:14.5px;line-height:1.55;color:#C1BFCE}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.nt{margin-top:0}
+.skl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 36px;margin-top:28px;padding:28px 30px;border-radius:20px;border:1px solid rgba(255,138,43,.32);background:radial-gradient(90% 130% at 0 0,rgba(255,122,26,.14),transparent 60%),linear-gradient(165deg,#15121b,#0a0a10 70%)}
+.skl h2{margin:0 0 12px;font:600 15px IText,system-ui,sans-serif;color:#FF9A3D}
+@media (min-width:1080px){.skl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.skl{padding:22px 18px}}
 @media (prefers-reduced-motion:reduce){.sb,.sb-tog svg,.pi{transition:none}}
 </style>
 <script src="projects.js"></script>
@@ -497,21 +501,27 @@ if (location.hash === '#contact') go('contact');
     ['globe', '#3E8BFF', 'Websites and public platforms', 'Clear, bold sites that explain an idea and lead visitors to act.', 'From registration portals to campaign sites', ['hackathon', 'campaign-websites']]
   ];
   const STEPS = [['Understand', 'Sit with the people doing the work and find where time is lost.'], ['Define', 'Set the requirements, data rules and what success looks like.'], ['Build', 'Develop with AI tools, then test with real users and real data.'], ['Improve', 'Release, watch how it is used and refine it in short cycles.']];
-  const CORE = ['Stata', 'Microsoft Excel', 'Google Sheets', 'SurveyCTO', 'Power Automate Desktop', 'Questionnaire design', 'Data cleaning and quality', 'Requirements and product ownership'];
-  const AIB = ['PostgreSQL / Supabase', 'Turso (libSQL)', 'Cloudflare Workers, Pages and D1', 'Google Apps Script', 'HTML / CSS / JavaScript', 'React', 'Kotlin and Jetpack Compose', 'Node.js', 'Python: Flask and FastAPI', 'Google Cloud Run', 'AWS Lightsail', 'VoIP telephony'];
+  const SKILLS = [
+    ['AI & automation', ['AI-assisted development', 'Workflow automation', 'Power Automate Desktop']],
+    ['Data', ['Stata', 'Excel', 'Google Sheets', 'PostgreSQL / Supabase', 'Turso (libSQL)', 'Cloudflare D1', 'Data cleaning']],
+    ['Research & delivery', ['SurveyCTO', 'Questionnaire design', 'Requirements', 'Product ownership']],
+    ['Front-end & apps', ['HTML / CSS / JavaScript', 'React', 'Kotlin', 'Jetpack Compose', 'Responsive UI', 'Bilingual interfaces']],
+    ['Back-end & APIs', ['Node.js', 'FastAPI', 'Flask', 'Cloudflare Workers', 'Google Apps Script']],
+    ['Cloud & telephony', ['AWS Lightsail', 'Google Cloud Run', 'Cloudflare Pages', 'GitHub Pages', 'Vobiz VoIP', 'Google Play Console']]
+  ];
   function capsPage(){
     const chips = a => a.map(s => `<span>${esc(s)}</span>`).join('');
     shell('cap', '#FF7A1A', `
-      <header class="pg"><h1><span>//</span>Capabilities</h1><p>What I can do for a team, and the projects that show it.</p></header>
-      <div class="pig three">${CAPS.map(([ic, ac, h, d, proof, sl]) => `<section class="pi cp" style="--ac:${ac}">
+      <header class="pg"><h1><span>//</span>Capabilities</h1><p>The skills behind these projects at a glance, followed by what they achieve in practice.</p></header>
+      <div class="skl">${SKILLS.map(([h, a]) => `<section><h2>${esc(h)}</h2><div class="chips2">${chips(a)}</div></section>`).join('')}</div>
+      <p class="shnote">Software platforms are built with AI assistance.</p>
+      <h2 class="sh"><span>//</span>What I can do for a team</h2>
+      <div class="pig three nt">${CAPS.map(([ic, ac, h, d, proof, sl]) => `<section class="pi cp" style="--ac:${ac}">
         <div class="pi-t"><span class="pi-i">${svg(ic, 22, ac, 1.7)}</span></div><h2>${esc(h)}</h2><p>${esc(d)}</p>
         <div class="pf">${esc(proof)}</div>
         <div class="cpl">${sl.map(s => PROJECTS.find(p => p.slug === s)).filter(Boolean).map(p => `<a href="#/project/${p.slug}">${esc(p.short)}</a>`).join('')}</div></section>`).join('')}</div>
       <h2 class="sh"><span>//</span>How I work</h2>
-      <ol class="stp">${STEPS.map(([h, d]) => `<li><h3>${h}</h3><p>${d}</p></li>`).join('')}</ol>
-      <h2 class="sh"><span>//</span>Tools</h2>
-      <div class="two"><div class="card2"><h3>Core skills</h3><div class="chips2">${chips(CORE)}</div></div>
-        <div class="card2"><h3>Platforms I build on with AI assistance</h3><div class="chips2">${chips(AIB)}</div></div></div>`);
+      <ol class="stp">${STEPS.map(([h, d]) => `<li><h3>${h}</h3><p>${d}</p></li>`).join('')}</ol>`);
   }
 
   /* Selected Work view: the five other main projects, smaller, above Call Flow */
