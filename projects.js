@@ -46,7 +46,7 @@ window.PROJECTS = [
   status: "live", statusText: "Live",
   accent: "#B04CFF", art: "assets/art-2.webp", icon: "chart",
   tagline: "A role-based CRM dashboard for identifying and tracking at least 100 key people in every district nationwide, with weekly performance scoring for the organisations they belong to.",
-  metrics: [["47,000+", "people records managed"], ["25", "iterative releases"], ["5", "weighted scoring pillars"]],
+  metrics: [["5 lakh+", "people records managed"], ["25", "iterative releases"], ["5", "weighted scoring pillars"]],
   problem: "Contact data for a national organisation arrived from many sources, each with different columns, spellings and formats. There was no single place to see who had been identified in each district, how far each person had progressed, or how well each affiliated unit was performing.",
   solution: "A secure web dashboard that imports mixed-format data, standardises place names, flags duplicates and name problems, and tracks each person through task-based progress stages. Admins assign members to specific states or districts, and a weekly scoring engine ranks every affiliated unit on a consistent, centrally computed scale.",
   outcome: "All records now sit in one shared system that every user sees the same way, with clear red, yellow and green progress tracking per district. The platform has since been moved to the organisation's own cloud infrastructure with a reviewed release process.",
@@ -63,6 +63,7 @@ window.PROJECTS = [
   role: "Product owner: defined the requirements, data rules and scoring model, and managed every release from design to deployment.",
   next: "Continued feature development on the organisation's cloud infrastructure under a reviewed release process.",
   live: "", code: "",
+  shotsNote: "Screens are from an earlier stage of the project, so their totals are lower than today's. Personal details are masked.",
   shots: ["1-overview.webp", "2-people.webp", "3-person.webp"]
 },
 {
@@ -89,7 +90,7 @@ window.PROJECTS = [
   role: "Designed the queue logic and data model, and led the migration off spreadsheets.",
   next: "Bringing the community-groups dashboard into the same admin panel.",
   live: "", code: "",
-  shots: []
+  shots: ["1-dashboard.webp", "2-caller-page.webp"]
 },
 {
   slug: "attendance",
@@ -115,7 +116,7 @@ window.PROJECTS = [
   role: "Built it from scratch, then re-architected it for speed while keeping the old backend as a fallback during the switch-over.",
   next: "",
   live: "", code: "",
-  shots: []
+  shots: ["1-dashboard.webp", "2-mobile.webp"]
 },
 {
   slug: "view-reader",
@@ -191,7 +192,7 @@ window.PROJECTS = [
   role: "Designed and built the dashboard.",
   next: "",
   live: "", code: "",
-  shots: []
+  shots: ["1-overview.webp", "2-state-city.webp", "3-daily-trends.webp"]
 },
 {
   slug: "hackathon",
@@ -244,7 +245,7 @@ window.PROJECTS = [
   role: "Designed and built for daily use.",
   next: "",
   live: "", code: "",
-  shots: []
+  shots: ["1-overview.webp", "2-team-version.webp"]
 },
 {
   slug: "dashboard-of-dashboards",
