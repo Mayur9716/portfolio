@@ -256,22 +256,25 @@ window.PROJECTS = [
   category: "Dashboards",
   status: "live", statusText: "Live",
   accent: "#19D3B5", art: "", icon: "grid",
-  tagline: "A single hub that brings every team dashboard together, so anyone can find the right view from one link.",
-  metrics: [["1", "entry point for every team dashboard"]],
-  problem: "As more teams got their own dashboards, the links were scattered across chats and documents and people struggled to find the right one.",
-  solution: "A central dashboard that gathers every team dashboard in one place, organised by team and purpose.",
-  outcome: "Every dashboard is one click away from a single link.",
+  tagline: "One place where every creator's work log comes together, so a manager can see who is free, what is in progress and what needs review.",
+  metrics: [["6", "creators' work logs in one view"], ["341", "tasks received in one month"], ["4", "stages from start to review"]],
+  problem: "Each creator kept a separate work log, so a manager had to check several places to know who was free, what was late and what was waiting for approval.",
+  solution: "A central desk that gathers every creator's log, shows each person as free or busy and moves every task through clear stages, with finished work sent to the manager for review.",
+  outcome: "The whole team's workload can be read in one screen, and work can be allotted, reviewed and reported from the same place.",
   built: [
-    "Central hub linking every team dashboard",
-    "Organised by team and purpose",
-    "Updated as new dashboards were added"
+    "Creator desk showing who is free, who is busy and what each person is working on",
+    "Pipeline with stages for not started, in progress, in review and on hold",
+    "Approval alerts when a creator's task is waiting for the manager",
+    "Late and due-date labels on every open task",
+    "Reports by week, month or custom dates, with a CSV download"
   ],
-  flow: [["Team dashboards"], ["Central hub"], ["Every user"]],
-  stack: ["Google Sheets"],
-  role: "Designed and built the hub and the dashboards it links to.",
+  flow: [["Creators' work logs"], ["Creator desk", "Pipeline"], ["Manager review"], ["Reports"]],
+  stack: ["Web dashboard", "Google Sheets"],
+  role: "Designed and built the dashboard, using AI-assisted development.",
   next: "",
   live: "", code: "",
-  shots: []
+  shotsNote: "Names, tasks and campaigns are replaced with sample labels.",
+  shots: ["1-creator-desk.webp", "2-pipeline.webp", "3-reports.webp"]
 },
 {
   slug: "campaign-websites",
